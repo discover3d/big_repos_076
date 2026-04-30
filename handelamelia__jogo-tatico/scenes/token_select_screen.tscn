@@ -1,0 +1,147 @@
+[gd_scene load_steps=6 format=3 uid="uid://dx2g2u3o8nncr"]
+
+[ext_resource type="Script" uid="uid://b5fq5d3yf8jlk" path="res://Scripts/token_select_screen.gd" id="1_nr3ej"]
+[ext_resource type="Script" uid="uid://d2vlqbo2ab7xc" path="res://Scripts/info_container.gd" id="2_rfg58"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rfg58"]
+bg_color = Color(0.354653, 0.225852, 0.999956, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_delf6"]
+bg_color = Color(0.354653, 0.225852, 0.999956, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rm78y"]
+bg_color = Color(0.524374, 0.539518, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+shadow_size = 2
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nr3ej")
+damageTokens = {
+"Arqueiro de Menlenor": "Raça: Elfo \\n Arma: Arco\\nArqueiro de longo alcance com buffs naturais. \\nLore: guerreiros élficos que defendiam as fronteiras de Menlenor. \\n Armadura: Cota de Malha",
+"Duelista de Ahlfar": "Raça: Humano \\n Arma: Rapier com insígnias de estrelas\\nToken de combate corporal, com conexões proféticas.Lore: \\nArmadura: Armadura leve"
+}
+supportTokens = {
+"Escudeiro de Khordaldrum": "\\nRaça: Anão\\nArma: Martelo e Escudo\\nToken de combate corporal com característica de defender os demais tokens.\\nLore: Membro da vanguarda de Khordaldrum, é dedicado à defesa das rotas subterrâneas da montanha Cuirrass.\\nArmadura: Armadura de Placas",
+"Profeta Estelar": "Raça: Humano \\n Arma: Orbe estelar \\n Classe de suporte mágico baseada em visões e manipulação do tempo. \\nLore: são herdeiros diretos de Thandor Valebrant, primeiros a receber visões.\\nArmadura: Túnica"
+}
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -307.0
+offset_top = -232.5
+offset_right = -31.0
+offset_bottom = 232.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_styles/hover = SubResource("StyleBoxFlat_rfg58")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_delf6")
+theme_override_styles/normal = SubResource("StyleBoxFlat_rm78y")
+text = "placeholder textzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+autowrap_mode = 3
+clip_text = true
+
+[node name="Button2" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 142.0
+offset_top = -232.5
+offset_right = 418.0
+offset_bottom = 232.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_styles/hover = SubResource("StyleBoxFlat_rfg58")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_delf6")
+theme_override_styles/normal = SubResource("StyleBoxFlat_rm78y")
+text = "placeholder textzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+autowrap_mode = 3
+clip_text = true
+
+[node name="instruction" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -217.0
+offset_right = 217.0
+offset_bottom = 63.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 3
+text = "Selecione o primeiro personagem entre os disponíveis"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="infoContainer" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_rfg58")
+
+[connection signal="pressed" from="Button" to="." method="_on_button1_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button2_pressed"]

@@ -1,0 +1,230 @@
+[gd_scene load_steps=4 format=3 uid="uid://b1w7e45sryxb0"]
+
+[ext_resource type="Script" path="res://script/menu.gd" id="1_xqja2"]
+[ext_resource type="Texture2D" uid="uid://beixg7qucbnxo" path="res://texture/runes/Grey/Tile/runeGrey_tile_018.png" id="2_beq0a"]
+[ext_resource type="Texture2D" uid="uid://cj3i1r7q5g40g" path="res://system/icon.svg" id="2_wt6d8"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xqja2")
+
+[node name="PanelMain" type="Panel" parent="."]
+custom_minimum_size = Vector2(600, 600)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelMain"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="PanelMain/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 40
+text = "Application Title"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="TextureRect" type="TextureRect" parent="PanelMain/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("2_beq0a")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="ButtonBeginNew" type="Button" parent="PanelMain/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Begin A New"
+
+[node name="ButtonConfigure" type="Button" parent="PanelMain/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Configure Options"
+
+[node name="ButtonExit" type="Button" parent="PanelMain/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Leave"
+
+[node name="TextureRect2" type="TextureRect" parent="PanelMain/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("2_wt6d8")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="PanelConfigure" type="Panel" parent="."]
+visible = false
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -250.0
+offset_right = 250.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelConfigure"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxVolMain" type="HBoxContainer" parent="PanelConfigure/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="PanelConfigure/VBoxContainer/HBoxVolMain"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Main"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSliderVolMain" type="HSlider" parent="PanelConfigure/VBoxContainer/HBoxVolMain"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+min_value = -80.0
+max_value = 20.0
+
+[node name="HBoxVolAmbient" type="HBoxContainer" parent="PanelConfigure/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="PanelConfigure/VBoxContainer/HBoxVolAmbient"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Ambient"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSliderVolAmbient" type="HSlider" parent="PanelConfigure/VBoxContainer/HBoxVolAmbient"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+min_value = -80.0
+max_value = 20.0
+
+[node name="HBoxVolEffects" type="HBoxContainer" parent="PanelConfigure/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="PanelConfigure/VBoxContainer/HBoxVolEffects"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Effects"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSliderVolEffects" type="HSlider" parent="PanelConfigure/VBoxContainer/HBoxVolEffects"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+min_value = -80.0
+max_value = 20.0
+
+[node name="HBoxVolMusic" type="HBoxContainer" parent="PanelConfigure/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="PanelConfigure/VBoxContainer/HBoxVolMusic"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Music"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSliderVolMusic" type="HSlider" parent="PanelConfigure/VBoxContainer/HBoxVolMusic"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+min_value = -80.0
+max_value = 20.0
+
+[node name="HBoxVolVoice" type="HBoxContainer" parent="PanelConfigure/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="PanelConfigure/VBoxContainer/HBoxVolVoice"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Voice"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSliderVolVoice" type="HSlider" parent="PanelConfigure/VBoxContainer/HBoxVolVoice"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+min_value = -80.0
+max_value = 20.0
+
+[node name="HBoxVolWeather" type="HBoxContainer" parent="PanelConfigure/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="PanelConfigure/VBoxContainer/HBoxVolWeather"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Weather"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSliderVolWeather" type="HSlider" parent="PanelConfigure/VBoxContainer/HBoxVolWeather"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+min_value = -80.0
+max_value = 20.0
+
+[node name="ButtonCloseConfig" type="Button" parent="PanelConfigure/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "OK"
+
+[connection signal="pressed" from="PanelMain/VBoxContainer/ButtonBeginNew" to="." method="_on_button_begin_new_pressed"]
+[connection signal="pressed" from="PanelMain/VBoxContainer/ButtonConfigure" to="." method="_on_button_configure_pressed"]
+[connection signal="pressed" from="PanelMain/VBoxContainer/ButtonExit" to="." method="_on_button_exit_pressed"]
+[connection signal="value_changed" from="PanelConfigure/VBoxContainer/HBoxVolMain/HSliderVolMain" to="." method="_on_h_slider_vol_main_value_changed"]
+[connection signal="value_changed" from="PanelConfigure/VBoxContainer/HBoxVolAmbient/HSliderVolAmbient" to="." method="_on_h_slider_vol_ambient_value_changed"]
+[connection signal="value_changed" from="PanelConfigure/VBoxContainer/HBoxVolEffects/HSliderVolEffects" to="." method="_on_h_slider_vol_effects_value_changed"]
+[connection signal="value_changed" from="PanelConfigure/VBoxContainer/HBoxVolMusic/HSliderVolMusic" to="." method="_on_h_slider_vol_music_value_changed"]
+[connection signal="value_changed" from="PanelConfigure/VBoxContainer/HBoxVolVoice/HSliderVolVoice" to="." method="_on_h_slider_vol_voice_value_changed"]
+[connection signal="value_changed" from="PanelConfigure/VBoxContainer/HBoxVolWeather/HSliderVolWeather" to="." method="_on_h_slider_vol_weather_value_changed"]
+[connection signal="pressed" from="PanelConfigure/VBoxContainer/ButtonCloseConfig" to="." method="_on_button_close_config_pressed"]

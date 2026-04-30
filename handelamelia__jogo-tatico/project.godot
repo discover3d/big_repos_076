@@ -1,0 +1,25 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Jogo tatico"
+run/main_scene="uid://c05x40gmdsa46"
+config/features=PackedStringArray("4.4", "Mobile")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Popups="*res://scenes/popups.tscn"
+InfoContainer="*res://Scripts/info_container.gd"
+
+[rendering]
+
+renderer/rendering_method="mobile"

@@ -1,0 +1,69 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="GodotWildJam"
+config/description="Collect as many of the items as you can while being chased by ever increasing amounts of theifs."
+run/main_scene="res://scene/menu.tscn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="51z3r/hoarder"
+config/features=PackedStringArray("4.1", "GL Compatibility")
+boot_splash/image="res://texture/runes/Black/Rectangle/runeBlack_rectangle_018.png"
+config/icon="res://system/icon.svg"
+
+[audio]
+
+buses/default_bus_layout="res://system/audio_bus_6.tres"
+
+[autoload]
+
+PlayerData="*res://scene/player_data.tscn"
+Dice="*res://script/dice.gd"
+
+[compression]
+
+formats/zlib/compression_level=6
+formats/gzip/compression_level=6
+
+[debug]
+
+file_logging/enable_file_logging=true
+file_logging/max_log_files=3
+
+[display]
+
+window/size/mode=2
+mouse_cursor/custom_image="res://texture/crosshairs/White/crosshair179.png"
+
+[editor]
+
+movie_writer/movie_file="/tmp/GWG-DEV.avi"
+movie_writer/fps=30
+naming/node_name_num_separator=2
+
+[gui]
+
+theme/custom="res://system/gui_theme.tres"
+theme/custom_font="res://system/Alternity.otf"
+
+[input]
+
+toggle_quest_journal={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":74,"key_label":0,"unicode":106,"echo":false,"script":null)
+]
+}
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_environment="res://system/visual_environment.tres"

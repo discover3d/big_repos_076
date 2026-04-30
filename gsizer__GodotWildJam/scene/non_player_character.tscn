@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://bhqod4nkmudbf"]
+
+[ext_resource type="Script" path="res://script/non_player_character.gd" id="1_440fe"]
+[ext_resource type="PackedScene" uid="uid://b1xegu88n0fxv" path="res://model/suzanne.fbx" id="1_adf5a"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_t11d1"]
+
+[node name="NonPlayerCharacter" type="CharacterBody3D"]
+script = ExtResource("1_440fe")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_t11d1")
+
+[node name="suzanne" parent="." instance=ExtResource("1_adf5a")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0.6, 0)

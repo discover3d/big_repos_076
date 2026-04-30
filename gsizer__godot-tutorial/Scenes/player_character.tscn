@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://bbvkrmh14enkc"]
+
+[ext_resource type="Script" path="res://Scripts/player_character.gd" id="1_3s2k5"]
+[ext_resource type="Texture2D" uid="uid://joh3u751h3rn" path="res://System/icon.svg" id="1_pxgwh"]
+[ext_resource type="PackedScene" uid="uid://ch4bjatjekgyq" path="res://Scenes/projectile.tscn" id="2_4jsow"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vd3rm"]
+radius = 63.5079
+
+[node name="PlayerCharacter" type="CharacterBody2D"]
+script = ExtResource("1_3s2k5")
+ProjectileItem = ExtResource("2_4jsow")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.772549, 0, 0.784314, 1)
+rotation = 1.5708
+texture = ExtResource("1_pxgwh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_vd3rm")
+
+[node name="ProjectileSpawnPoint" type="Marker2D" parent="."]
+position = Vector2(100, 0)

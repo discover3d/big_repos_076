@@ -1,0 +1,12 @@
+[gd_scene load_steps=5 format=3 uid="uid://bp10p6ee8bd03"]
+
+[ext_resource type="Script" path="res://script/new_game.gd" id="1_sk4wb"]
+[ext_resource type="PackedScene" uid="uid://cqvisuylgxlt4" path="res://scene/player_character.tscn" id="2_fu1jn"]
+[ext_resource type="PackedScene" uid="uid://bhqod4nkmudbf" path="res://scene/non_player_character.tscn" id="3_hlk2r"]
+[ext_resource type="PackedScene" uid="uid://cov7s275pgqxx" path="res://scene/game_item.tscn" id="4_yjnsw"]
+
+[node name="NewGame" type="Node3D"]
+script = ExtResource("1_sk4wb")
+PlayerResource = ExtResource("2_fu1jn")
+NPCResource = ExtResource("3_hlk2r")
+GameLootResource = ExtResource("4_yjnsw")

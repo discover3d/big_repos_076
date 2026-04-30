@@ -1,0 +1,144 @@
+[gd_scene load_steps=2 format=3 uid="uid://6m51bl037uj4"]
+
+[ext_resource type="Script" path="res://script/quest_ui.gd" id="1_mnla2"]
+
+[node name="QuestUI" type="CenterContainer"]
+custom_minimum_size = Vector2(300, 500)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_mnla2")
+
+[node name="PanelSelectedQuest" type="Panel" parent="."]
+visible = false
+custom_minimum_size = Vector2(300, 500)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelSelectedQuest"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LabelTitle" type="Label" parent="PanelSelectedQuest/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 25
+text = "Quest Title goes Here"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+uppercase = true
+
+[node name="LabelDescription" type="Label" parent="PanelSelectedQuest/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Qest description goes here to explain in all the detail about everything that you need to do and maybe some extra details for filler, eh?"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="RewardList" type="ItemList" parent="PanelSelectedQuest/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+allow_reselect = true
+allow_search = false
+auto_height = true
+item_count = 3
+item_0/text = "FIllthis with reward Items"
+item_1/text = "FIllthis with reward Items"
+item_2/text = "FIllthis with reward Items"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelSelectedQuest/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ButtonAcceptQuest" type="Button" parent="PanelSelectedQuest/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 25
+text = "Accept"
+
+[node name="ButtonDelayQuest" type="Button" parent="PanelSelectedQuest/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 25
+text = "Delay"
+
+[node name="PanelQuestJournal" type="Panel" parent="."]
+visible = false
+custom_minimum_size = Vector2(300, 380)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelQuestJournal"]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -118.0
+offset_right = 118.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="PanelQuestJournal/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Quest Journal"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="QuestJournalList" type="ItemList" parent="PanelQuestJournal/VBoxContainer"]
+custom_minimum_size = Vector2(280, 300)
+layout_mode = 2
+size_flags_vertical = 3
+allow_reselect = true
+text_overrun_behavior = 4
+item_count = 2
+fixed_icon_size = Vector2i(24, 24)
+item_0/text = "asdf asdfalksdjf asdfka agr nre aerglnr erge"
+item_1/text = "asdflkbarviyb arlivuba r arlibaer avleru l"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelQuestJournal/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_vertical = 2
+
+[node name="Button" type="Button" parent="PanelQuestJournal/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "A"
+
+[node name="Button2" type="Button" parent="PanelQuestJournal/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "A"
+
+[node name="Button3" type="Button" parent="PanelQuestJournal/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "A"
+
+[node name="Button4" type="Button" parent="PanelQuestJournal/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "A"
+
+[node name="Button5" type="Button" parent="PanelQuestJournal/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "A"
+
+[connection signal="item_selected" from="PanelSelectedQuest/VBoxContainer/RewardList" to="." method="_on_reward_list_item_selected"]
+[connection signal="pressed" from="PanelSelectedQuest/VBoxContainer/HBoxContainer/ButtonAcceptQuest" to="." method="_on_button_accept_quest_pressed"]
+[connection signal="pressed" from="PanelSelectedQuest/VBoxContainer/HBoxContainer/ButtonDelayQuest" to="." method="_on_button_delay_quest_pressed"]
+[connection signal="item_activated" from="PanelQuestJournal/VBoxContainer/QuestJournalList" to="." method="_on_quest_journal_list_item_activated"]
+[connection signal="item_selected" from="PanelQuestJournal/VBoxContainer/QuestJournalList" to="." method="_on_quest_journal_list_item_selected"]

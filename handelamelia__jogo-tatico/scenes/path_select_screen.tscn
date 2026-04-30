@@ -1,0 +1,67 @@
+[gd_scene load_steps=3 format=3 uid="uid://bwj6ngjkbu0gh"]
+
+[ext_resource type="Script" uid="uid://cdotebo42wqvp" path="res://Scripts/path_select_screen.gd" id="1_5ur10"]
+[ext_resource type="Texture2D" uid="uid://c3qo3at3hpu62" path="res://Assets/choice_map_1.png" id="1_kw0nm"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5ur10")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_kw0nm")
+expand_mode = 2
+
+[node name="TokenList" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -193.0
+offset_top = -126.0
+offset_right = 193.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 164.0
+offset_right = 358.0
+offset_bottom = 529.0
+
+[node name="Button2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 489.0
+offset_top = 75.0
+offset_right = 715.0
+offset_bottom = 440.0
+
+[node name="Button3" type="Button" parent="."]
+layout_mode = 0
+offset_left = 830.0
+offset_top = 148.0
+offset_right = 1056.0
+offset_bottom = 513.0
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]

@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://cknkabafkgihb"]
+
+[ext_resource type="Texture2D" uid="uid://joh3u751h3rn" path="res://System/icon.svg" id="1_7aewy"]
+[ext_resource type="Script" path="res://Scripts/non_player_character.gd" id="1_68tan"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6anae"]
+radius = 62.0081
+
+[node name="NonPlayerCharacter" type="CharacterBody2D"]
+script = ExtResource("1_68tan")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.819608, 0.372549, 0, 1)
+rotation = 1.5708
+texture = ExtResource("1_7aewy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_6anae")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(100, 0)

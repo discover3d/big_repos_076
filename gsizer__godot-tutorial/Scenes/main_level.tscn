@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://b8dpxlomgjln3"]
+
+[ext_resource type="Script" path="res://Scripts/main_level.gd" id="1_3nqqy"]
+[ext_resource type="PackedScene" uid="uid://bbvkrmh14enkc" path="res://Scenes/player_character.tscn" id="1_y12fg"]
+
+[node name="MainLevel" type="Node2D" groups=["Level"]]
+z_index = -10
+script = ExtResource("1_3nqqy")
+
+[node name="PlayerCharacter" parent="." groups=["PLAYER"] instance=ExtResource("1_y12fg")]
+position = Vector2(666, 379)
+
+[node name="SpawnPoint" type="Marker2D" parent="." groups=["Spawns"]]
+position = Vector2(34, 40)
+
+[node name="SpawnPoint2" type="Marker2D" parent="." groups=["Spawns"]]
+position = Vector2(1306, 730)
+
+[node name="SpawnPoint3" type="Marker2D" parent="." groups=["Spawns"]]
+position = Vector2(1300, 58)
+
+[node name="SpawnPoint4" type="Marker2D" parent="." groups=["Spawns"]]
+position = Vector2(40, 735)

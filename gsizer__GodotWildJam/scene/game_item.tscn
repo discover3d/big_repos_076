@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://cov7s275pgqxx"]
+
+[ext_resource type="Script" path="res://script/loot.gd" id="1_4besa"]
+[ext_resource type="ArrayMesh" uid="uid://clk0u1ehjvb25" path="res://model/suzanne.obj" id="2_1nu1a"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_aya56"]
+
+[node name="Area3D" type="Area3D"]
+script = ExtResource("1_4besa")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, 0, 0, 0)
+mesh = ExtResource("2_1nu1a")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_aya56")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

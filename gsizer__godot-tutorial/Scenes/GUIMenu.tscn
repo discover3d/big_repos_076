@@ -1,0 +1,280 @@
+[gd_scene load_steps=4 format=3 uid="uid://bv08mp5k8yixy"]
+
+[ext_resource type="Script" path="res://Scripts/GUIMenu.gd" id="1_bd7rg"]
+[ext_resource type="Texture2D" uid="uid://dqxd4k0u5pcji" path="res://Graphics/frame-square.png" id="2_a8db5"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_utnb2"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+texture = ExtResource("2_a8db5")
+texture_margin_left = 5.9584
+texture_margin_top = 5.25741
+texture_margin_right = 6.30889
+texture_margin_bottom = 5.25741
+region_rect = Rect2(-1, 0, 101, 101)
+
+[node name="GUIMenu" type="Control"]
+z_index = 100
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bd7rg")
+
+[node name="PanelMain" type="Panel" parent="."]
+layout_mode = 2
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_utnb2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelMain"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="ButtonNew" type="Button" parent="PanelMain/VBoxContainer"]
+layout_mode = 2
+text = "BEGIN"
+
+[node name="ButtonContinue" type="Button" parent="PanelMain/VBoxContainer"]
+layout_mode = 2
+text = "RESUME"
+
+[node name="ButtonOptions" type="Button" parent="PanelMain/VBoxContainer"]
+layout_mode = 2
+text = "OPTIONS"
+
+[node name="ButtonExit" type="Button" parent="PanelMain/VBoxContainer"]
+layout_mode = 2
+text = "EXIT"
+
+[node name="PanelSaves" type="Panel" parent="."]
+visible = false
+layout_mode = 2
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_utnb2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelSaves"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="SaveGameItemList" type="ItemList" parent="PanelSaves/VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+allow_reselect = true
+auto_height = true
+
+[node name="ButtonLoadSelected" type="Button" parent="PanelSaves/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Load Selected"
+
+[node name="PanelPause" type="Panel" parent="."]
+visible = false
+layout_mode = 2
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_utnb2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelPause"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="ButtonSaveNow" type="Button" parent="PanelPause/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Save & Continue"
+
+[node name="ButtonSaveExit" type="Button" parent="PanelPause/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Save & Exit"
+
+[node name="ButtonMainMenu" type="Button" parent="PanelPause/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Main Menu"
+
+[node name="PanelConfig" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 150.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_utnb2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelConfig"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -138.0
+offset_top = -139.0
+offset_right = 147.0
+offset_bottom = 138.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="hbox_volume_main" type="HBoxContainer" parent="PanelConfig/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="label_volume_main" type="Label" parent="PanelConfig/VBoxContainer/hbox_volume_main"]
+layout_mode = 2
+text = "Main"
+
+[node name="hslider_volume_main" type="HSlider" parent="PanelConfig/VBoxContainer/hbox_volume_main"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+min_value = -80.0
+max_value = 20.0
+tick_count = 5
+
+[node name="hbox_volume_ambient" type="HBoxContainer" parent="PanelConfig/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="label_volume_ambient" type="Label" parent="PanelConfig/VBoxContainer/hbox_volume_ambient"]
+layout_mode = 2
+text = "Ambient"
+
+[node name="hslider_volume_ambient" type="HSlider" parent="PanelConfig/VBoxContainer/hbox_volume_ambient"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+min_value = -80.0
+max_value = 20.0
+
+[node name="hbox_volume_effects" type="HBoxContainer" parent="PanelConfig/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="label_volume_effects" type="Label" parent="PanelConfig/VBoxContainer/hbox_volume_effects"]
+layout_mode = 2
+text = "Effects"
+
+[node name="hslider_volume_effects" type="HSlider" parent="PanelConfig/VBoxContainer/hbox_volume_effects"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+min_value = -80.0
+max_value = 20.0
+
+[node name="hbox_volume_music" type="HBoxContainer" parent="PanelConfig/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="label_volume_music" type="Label" parent="PanelConfig/VBoxContainer/hbox_volume_music"]
+layout_mode = 2
+text = "Music"
+
+[node name="hslider_volume_music" type="HSlider" parent="PanelConfig/VBoxContainer/hbox_volume_music"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+min_value = -80.0
+max_value = 20.0
+
+[node name="hbox_volume_voice" type="HBoxContainer" parent="PanelConfig/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="label_volume_voice" type="Label" parent="PanelConfig/VBoxContainer/hbox_volume_voice"]
+layout_mode = 2
+text = "Voice"
+
+[node name="hslider_volume_voice" type="HSlider" parent="PanelConfig/VBoxContainer/hbox_volume_voice"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+min_value = -80.0
+max_value = 20.0
+
+[node name="hbox_volume_weather" type="HBoxContainer" parent="PanelConfig/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="label_volume_weather" type="Label" parent="PanelConfig/VBoxContainer/hbox_volume_weather"]
+layout_mode = 2
+text = "Weather"
+
+[node name="hslider_volume_weather" type="HSlider" parent="PanelConfig/VBoxContainer/hbox_volume_weather"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+min_value = -80.0
+max_value = 20.0
+
+[node name="button_close_config" type="Button" parent="PanelConfig/VBoxContainer"]
+layout_mode = 2
+text = "Close"
+
+[connection signal="pressed" from="PanelMain/VBoxContainer/ButtonNew" to="." method="_on_button_new_pressed"]
+[connection signal="pressed" from="PanelMain/VBoxContainer/ButtonContinue" to="." method="_on_button_continue_pressed"]
+[connection signal="pressed" from="PanelMain/VBoxContainer/ButtonOptions" to="." method="_on_button_options_pressed"]
+[connection signal="pressed" from="PanelMain/VBoxContainer/ButtonExit" to="." method="_on_button_exit_pressed"]
+[connection signal="item_selected" from="PanelSaves/VBoxContainer/SaveGameItemList" to="." method="_on_save_game_item_list_item_selected"]
+[connection signal="pressed" from="PanelSaves/VBoxContainer/ButtonLoadSelected" to="." method="_on_button_load_selected_pressed"]
+[connection signal="pressed" from="PanelPause/VBoxContainer/ButtonSaveNow" to="." method="_on_button_save_now_pressed"]
+[connection signal="pressed" from="PanelPause/VBoxContainer/ButtonSaveExit" to="." method="_on_button_save_exit_pressed"]
+[connection signal="pressed" from="PanelPause/VBoxContainer/ButtonMainMenu" to="." method="_on_button_main_menu_pressed"]
+[connection signal="visibility_changed" from="PanelConfig" to="." method="_on_panel_config_visibility_changed"]
+[connection signal="value_changed" from="PanelConfig/VBoxContainer/hbox_volume_main/hslider_volume_main" to="." method="_on_hslider_volume_main_value_changed"]
+[connection signal="value_changed" from="PanelConfig/VBoxContainer/hbox_volume_ambient/hslider_volume_ambient" to="." method="_on_hslider_volume_ambient_value_changed"]
+[connection signal="value_changed" from="PanelConfig/VBoxContainer/hbox_volume_effects/hslider_volume_effects" to="." method="_on_hslider_volume_effects_value_changed"]
+[connection signal="value_changed" from="PanelConfig/VBoxContainer/hbox_volume_music/hslider_volume_music" to="." method="_on_hslider_volume_music_value_changed"]
+[connection signal="value_changed" from="PanelConfig/VBoxContainer/hbox_volume_voice/hslider_volume_voice" to="." method="_on_hslider_volume_voice_value_changed"]
+[connection signal="value_changed" from="PanelConfig/VBoxContainer/hbox_volume_weather/hslider_volume_weather" to="." method="_on_hslider_volume_weather_value_changed"]
+[connection signal="pressed" from="PanelConfig/VBoxContainer/button_close_config" to="." method="_on_button_close_config_pressed"]

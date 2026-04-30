@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://byrnpprgw8dw4"]
+
+[ext_resource type="Script" path="res://scripts/dice_roller.gd" id="1_wlfas"]
+
+[node name="DiceRoller" type="Node"]
+script = ExtResource("1_wlfas")

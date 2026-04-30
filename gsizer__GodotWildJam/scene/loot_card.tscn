@@ -1,0 +1,77 @@
+[gd_scene load_steps=3 format=3 uid="uid://qf3yuleph8lw"]
+
+[ext_resource type="Texture2D" uid="uid://cj3i1r7q5g40g" path="res://system/icon.svg" id="1_n5k1h"]
+[ext_resource type="Script" path="res://script/loot_card.gd" id="1_uweha"]
+
+[node name="loot_card" type="Control" node_paths=PackedStringArray("_TitleLabel", "_IconTexture", "_DescriptionLabel")]
+custom_minimum_size = Vector2(300, 500)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -250.0
+offset_right = 150.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_uweha")
+_TitleLabel = NodePath("PanelLootCard/VBoxContainer/LabelTitle")
+_IconTexture = NodePath("PanelLootCard/VBoxContainer/TextureItemImage")
+_DescriptionLabel = NodePath("PanelLootCard/VBoxContainer/LabelDescription")
+
+[node name="PanelLootCard" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -250.0
+offset_right = 150.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelLootCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LabelTitle" type="Label" parent="PanelLootCard/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Item.Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureItemImage" type="TextureRect" parent="PanelLootCard/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("1_n5k1h")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="LabelDescription" type="Label" parent="PanelLootCard/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 20
+text = "this should be replaced with the Item.Description."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ButtonCloseCard" type="Button" parent="PanelLootCard/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Close"
+
+[connection signal="pressed" from="PanelLootCard/VBoxContainer/ButtonCloseCard" to="." method="_on_button_close_card_pressed"]
